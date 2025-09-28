@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores de Felicidad</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #87CEEB, #E0F7FA);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .message-container {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            max-width: 80%;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #FF9800;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        p {
+            color: #333;
+            font-size: 1.5em;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 30px;
+            z-index: 1;
+            user-select: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .sunflower {
+            color: #FFD700; /* Amarillo para girasoles */
+        }
+
+        .yellow-rose {
+            color: #FFEB3B; /* Amarillo más suave para rosas */
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            p {
+                font-size: 1.2em;
+            }
+            
+            .flower {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="message-container">
+        <h1>¡Que tengas un día maravilloso!</h1>
+        <p>No importa si es 21 de septiembre o cualquier otro día,</p>
+        <p>te deseamos un muy <strong>feliz año</strong> y un día lleno de <strong>sonrisas</strong>.</p>
+        <p>¡Que la felicidad te acompañe siempre!</p>
+    </div>
+
+    <script>
+        // Array de emojis de flores
+        const flowers = ['🌻', '🌼', '💛']; // Girasol, flor amarilla, y rosa amarilla (representada con corazón amarillo)
+        
+        // Función para crear una flor
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            
+            // Asignar clase según el tipo de flor (alternando)
+            if (Math.random() > 0.5) {
+                flower.classList.add('sunflower');
+                flower.innerHTML = '🌻'; // Girasol
+            } else {
+                flower.classList.add('yellow-rose');
+                flower.innerHTML = '💛'; // Rosa amarilla (usamos corazón amarillo como representación)
+            }
+            
+            // Posición horizontal aleatoria
+            flower.style.left = Math.random() * 100 + 'vw';
+            
+            // Tamaño aleatorio
+            const size = Math.random() * 30 + 20;
+            flower.style.fontSize = size + 'px';
+            
+            // Duración de la animación (entre 5 y 15 segundos)
+            const duration = Math.random() * 10 + 5;
+            flower.style.animationDuration = duration + 's';
+            
+            // Retraso inicial aleatorio
+            flower.style.animationDelay = Math.random() * 5 + 's';
+            
+            document.body.appendChild(flower);
+            
+            // Eliminar la flor después de que termine la animación
+            setTimeout(() => {
+                flower.remove();
+            }, duration * 1000);
+        }
+        
+        // Crear flores continuamente
+        setInterval(createFlower, 500); // Crear una nueva flor cada 500ms
+    </script>
+</body>
+</html>
